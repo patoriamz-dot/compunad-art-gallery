@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compunad Art &amp; Sculpture Gallery — Handcrafted Wood &amp; Artisan Pieces</title>
+  <meta name="description" content="Explore hand-carved Kenyan wood sculptures, wall plaques, rustic lettering, and artisan home decor at Compunad Art & Sculpture Gallery. Order seamlessly via PayPal or M-Pesa / WhatsApp." />
+  <style>
+    :root {
+      --bg: #fbf8f3;
+      --surface: #ffffff;
+      --surface-warm: #f4ede2;
+      --border: #e5dac9;
+      --text: #241c15;
+      --text-muted: #6b5b4d;
+      --accent: #a64b2a;
+      --accent-dark: #84381c;
+      --accent-soft: #f9ebe4;
+      --sage: #3f5c48;
+      --sage-dark: #2f4636;
+      --paypal: #0070ba;
+      --paypal-dark: #00548f;
+      --whatsapp: #1b8a4b;
+      --whatsapp-dark: #146c3a;
+      --shadow-sm: 0 2px 8px rgba(36, 28, 21, 0.05);
+      --shadow-md: 0 10px 28px rgba(36, 28, 21, 0.09);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 248, 243, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #c96f44);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Currency Toggle */
+    .currency-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .currency-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .currency-btn.active {
+      background: var(--text);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .settings-trigger {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .settings-trigger:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 1.75rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      max-width: 62ch;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-highlights {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .hero-highlights span.dot {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Filter Bar */
+    .controls-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem 1.5rem;
+    }
+
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .search-sort {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input, .sort-select {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .search-input {
+      min-width: 210px;
+    }
+
+    .search-input:focus, .sort-select:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .catalog-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Product Grid */
+    .catalog-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    .badge-category {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(36, 28, 21, 0.82);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge-stock {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--sage-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(63, 92, 72, 0.25);
+    }
+
+    .card-body {
+      padding: 1.1rem 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.65rem;
+    }
+
+    .card-sku-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .card-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .price-primary {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .price-secondary {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin-top: 0.35rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.62rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.1s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-paypal {
+      background: var(--paypal);
+      color: #fff;
+    }
+
+    .btn-paypal:hover {
+      background: var(--paypal-dark);
+    }
+
+    .btn-mpesa {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-mpesa:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-warm);
+    }
+
+    /* Empty / Error / Loading State */
+    .state-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .state-box h3 {
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 18, 12, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      padding: 1.35rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .order-item-preview {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .order-item-preview img {
+      width: 74px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .mpesa-box {
+      background: #eef7f1;
+      border: 1px solid #b9dfc6;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .mpesa-box h4 {
+      color: var(--sage-dark);
+      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    .mpesa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .mpesa-kv strong {
+      display: block;
+      color: var(--text);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    label.field input,
+    label.field textarea {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.55rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .summary-preview {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    /* Lightbox */
+    .lightbox-modal {
+      max-width: 780px;
+      padding: 1rem;
+    }
+
+    .lightbox-modal img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--surface-warm);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface-warm);
+      padding: 2rem 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--text);
+      color: #fff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Topbar Nav Links */
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .topbar-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.18s ease;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--accent-dark);
+    }
+
+    /* Hero Enhancements (Video + CTAs) */
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .btn-primary-warm {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary-warm:hover {
+      background: var(--accent-dark);
+    }
+
+    .hero-video-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1d150f;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 16 / 9;
+    }
+
+    .hero-video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-video-pill {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      background: rgba(24, 18, 12, 0.78);
+      color: #fbf8f3;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Studio Reels & Google Form Landing Sections */
+    .landing-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      margin-top: 0.35rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 60ch;
+      font-size: 0.96rem;
+    }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+
+    .reel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .reel-card video {
+      width: 100%;
+      border-radius: 10px;
+      background: #1b140e;
+      display: block;
+    }
+
+    .reel-card.vertical-reel video {
+      max-height: 410px;
+      object-fit: contain;
+    }
+
+    .reel-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .reel-meta strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.02rem;
+    }
+
+    .reel-meta span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .inquiry-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 1rem;
+    }
+
+    .inquiry-showcase-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .pillar-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.89rem;
+    }
+
+    .pillar-list li strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    .pillar-list li span {
+      color: var(--text-muted);
+    }
+
+    .form-embed-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-embed-header {
+      background: var(--surface-warm);
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .form-embed-card iframe {
+      width: 100%;
+      height: 760px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    @media (max-width: 920px) {
+      .reels-grid,
+      .inquiry-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 1.6rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        padding: 0.75rem 1rem;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row-2, .mpesa-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .search-sort {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">CA</div>
+        <div class="brand-text">
+          <strong>Compunad Art &amp; Sculpture Gallery</strong>
+          <span>Handcrafted Kenyan Wood Art &amp; Sculptures</span>
+        </div>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Primary sections">
+        <a href="#catalog">Gallery</a>
+        <a href="#reels">Studio Reels</a>
+        <a href="#inquiry">Custom Inquiry</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <div class="currency-toggle" role="group" aria-label="Currency selector">
+          <button type="button" class="currency-btn active" data-currency="KES">KES</button>
+          <button type="button" class="currency-btn" data-currency="USD">USD</button>
+        </div>
+        <button type="button" id="openSettingsBtn" class="settings-trigger" title="Configure your PayPal, M-Pesa & WhatsApp details">
+          ⚙ Store Payment Setup
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div>
+      <div class="hero-badge">✦ Hand-Carved Studio Originals</div>
+      <h1>Warm Woodwork &amp; Sculptures Carved with Heart</h1>
+      <p>
+        Every bird, monogram plaque, figure, and sculptural piece in the Compunad gallery is shaped by hand using traditional woodworking tools. Browse the catalog in Kenyan Shillings or US Dollars, watch our studio reels, or send a custom carving &amp; deal inquiry below.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#catalog" class="btn btn-primary-warm">Explore 26 Sculptures</a>
+        <a href="#inquiry" class="btn btn-outline">Custom Inquiry &amp; Deals</a>
+        <a href="#reels" class="btn btn-outline">▶ Watch Studio Reels</a>
+      </div>
+    </div>
+
+    <div class="hero-video-card">
+      <video autoplay muted loop playsinline poster="web-images/hand-carved-pale-wood-dove-sculpture-02.jpg">
+        <source src="videos/hero-gallery-reel.mp4" type="video/mp4" />
+      </video>
+      <span class="hero-video-pill">✦ Live Studio Showcase Loop</span>
+    </div>
+  </section>
+
+  <!-- Filters & Controls -->
+  <section id="catalog" class="controls-section">
+    <div class="controls-bar">
+      <div class="filter-row">
+        <div id="categoryPills" class="category-pills" role="tablist" aria-label="Product categories">
+          <button type="button" class="filter-btn active" data-category="All">All Pieces</button>
+        </div>
+
+        <div class="search-sort">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search sculptures, letters, SKU..." aria-label="Search sculptures" />
+          <select id="sortSelect" class="sort-select" aria-label="Sort products">
+            <option value="default">Featured Order</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="title-asc">Title: A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-meta">
+        <span id="resultsCount">Loading catalog from products.csv...</span>
+        <span id="paymentStatusBadge"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <main class="catalog-section">
+    <div id="productGrid" class="product-grid" aria-live="polite">
+      <div class="state-box">
+        <h3>Loading Gallery Pieces...</h3>
+        <p>Fetching catalog from <code>products.csv</code> and optimized images from <code>web-images/</code>.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Studio Video Reels Section -->
+  <section id="reels" class="landing-section">
+    <div class="section-head">
+      <div>
+        <div class="hero-badge" style="margin-bottom:0.35rem;">▶ Studio Video Showcase</div>
+        <h2>Gallery Reels for Web &amp; Social Sharing</h2>
+        <p>Smooth Ken Burns video showcases generated directly from our studio photography — watch here or download for WhatsApp Status, Instagram Reels, and TikTok.</p>
+      </div>
+    </div>
+
+    <div class="reels-grid">
+      <article class="reel-card">
+        <video controls playsinline preload="metadata" poster="web-images/hand-carved-bition-wooden-letter-set-01.jpg">
+          <source src="videos/featured-sculptures-showcase.mp4" type="video/mp4" />
+        </video>
+        <div class="reel-meta">
+          <div>
+            <strong>Featured Sculptures Showcase (16:9 HD)</strong>
+            <span>Captioned horizontal reel with SKUs &amp; KES / USD pricing</span>
+          </div>
+          <a href="videos/featured-sculptures-showcase.mp4" download class="btn btn-outline" style="min-height:38px;font-size:0.83rem;">Download MP4</a>
+        </div>
+      </article>
+
+      <article class="reel-card vertical-reel">
+        <video controls playsinline preload="metadata" poster="web-images/hand-carved-terracotta-standing-figure-sculpture-01.jpg">
+          <source src="videos/social-vertical-reel.mp4" type="video/mp4" />
+        </video>
+        <div class="reel-meta">
+          <div>
+            <strong>WhatsApp / Reels Vertical (9:16)</strong>
+            <span>Ready for mobile stories &amp; status updates</span>
+          </div>
+          <a href="videos/social-vertical-reel.mp4" download class="btn btn-outline" style="min-height:38px;font-size:0.83rem;">Download MP4</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Quick Inquiry & Deal Request Landing Section (Google Form Embed) -->
+  <section id="inquiry" class="landing-section">
+    <div class="section-head">
+      <div>
+        <div class="hero-badge" style="margin-bottom:0.35rem;">✦ Custom Orders &amp; Studio Inquiries</div>
+        <h2>Quick Inquiry &amp; Deal Request</h2>
+        <p>Looking for a custom carved monogram, bespoke wood sculpture, 3D animation studio demo, or curated tech deal? Submit your request directly below.</p>
+      </div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeYtavBB3u_LRPuV0XAsNROFsfDc0U8ZISYvy-x2bDkf52QvQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        Open Form in New Tab ↗
+      </a>
+    </div>
+
+    <div class="inquiry-grid">
+      <div class="inquiry-info-card">
+        <img class="inquiry-showcase-img" src="form-assets/google-form-wood-carvings-showcase.jpg" alt="Handcrafted Studio Highlights — Compunad Gallery" loading="lazy" />
+        <ul class="pillar-list">
+          <li>
+            <strong>1. Custom Wood Carvings &amp; DIY Electronics</strong>
+            <span>Commission personalized family monograms, animal sculptures, wall plaques, or custom timber &amp; DIY pieces.</span>
+          </li>
+          <li>
+            <strong>2. 3D Math &amp; Animation Software</strong>
+            <span>Request a direct link or live walkthrough of our Multi-Engine 3D Math &amp; Animation Studio tools.</span>
+          </li>
+          <li>
+            <strong>3. Tech &amp; Home Product Deals</strong>
+            <span>Ask for vetted Jumia / product offers and current hardware deals sent straight to your WhatsApp or email.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-embed-card">
+        <div class="form-embed-header">
+          <strong style="font-size:0.92rem;">Quick Inquiry &amp; Deal Request Form</strong>
+          <span style="font-size:0.8rem;color:var(--text-muted);">Replies sent straight to your WhatsApp / Email</span>
+        </div>
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSeYtavBB3u_LRPuV0XAsNROFsfDc0U8ZISYvy-x2bDkf52QvQ/viewform?embedded=true"
+          title="Compunad Quick Inquiry and Deal Request Google Form"
+          loading="lazy">
+          Loading…
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Compunad Art &amp; Sculpture Gallery</strong> · Handmade Woodwork &amp; Studio Sculptures
+      </div>
+      <div>
+        Catalog powered by <code>products.csv</code> · Optimized assets in <code>web-images/</code>
+      </div>
+    </div>
+  </footer>
+
+  <!-- M-Pesa / WhatsApp Order Modal -->
+  <div id="orderModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="orderModalTitle">Order via M-Pesa &amp; WhatsApp</h2>
+          <p style="font-size:0.86rem;color:var(--text-muted);">Review payment details and send your pre-filled order summary.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeOrderModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <div id="orderItemPreview" class="order-item-preview"></div>
+
+      <div class="mpesa-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;">
+          <h4>M-Pesa Payment Details</h4>
+          <button type="button" id="copyMpesaBtn" class="btn btn-outline" style="min-height:30px;padding:0.25rem 0.6rem;font-size:0.78rem;">Copy Details</button>
+        </div>
+        <div id="mpesaDetailsGrid" class="mpesa-grid"></div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row-2">
+          <label class="field">
+            Quantity
+            <input type="number" id="orderQty" min="1" max="50" value="1" />
+          </label>
+          <label class="field">
+            Your Name
+            <input type="text" id="customerName" placeholder="e.g. Amina Wanjiku" />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            Delivery City / Estate
+            <input type="text" id="customerLocation" placeholder="e.g. Nairobi, Westlands" />
+          </label>
+          <label class="field">
+            M-Pesa Code (optional)
+            <input type="text" id="mpesaRef" placeholder="e.g. UBH7X92KLP" />
+          </label>
+        </div>
+      </div>
+
+      <label class="field" style="margin-bottom:0.4rem;">
+        Pre-filled WhatsApp Order Summary
+      </label>
+      <div id="whatsappSummaryPreview" class="summary-preview"></div>
+
+      <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+        <a id="sendWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-mpesa" style="flex:1;">
+          Send Order via WhatsApp
+        </a>
+        <button type="button" id="copySummaryBtn" class="btn btn-outline">Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store Payment Settings Modal -->
+  <div id="settingsModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="settingsModalTitle">Store Payment Setup</h2>
+          <p style="font-size:0.86rem;color:var(--text-muted);">Customize your live PayPal, M-Pesa, and WhatsApp checkout links (saved in this browser, or copy into <code>index.html</code>).</p>
+        </div>
+        <button type="button" class="modal-close" id="closeSettingsModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          PayPal.me Username (or full PayPal checkout link)
+          <input type="text" id="cfgPaypal" placeholder="e.g. CompunadArt or https://www.paypal.com/paypalme/CompunadArt" />
+        </label>
+        <label class="field">
+          WhatsApp Number (country code without +)
+          <input type="text" id="cfgWhatsapp" placeholder="e.g. 254712345678" />
+        </label>
+        <div class="form-row-2">
+          <label class="field">
+            M-Pesa Method (Till / Paybill / Send Money)
+            <input type="text" id="cfgMpesaType" placeholder="e.g. Buy Goods Till" />
+          </label>
+          <label class="field">
+            M-Pesa Till / Paybill / Phone Number
+            <input type="text" id="cfgMpesaNumber" placeholder="e.g. 5550199" />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            M-Pesa Account / Business Name
+            <input type="text" id="cfgMpesaName" placeholder="e.g. Compunad Art Gallery" />
+          </label>
+          <label class="field">
+            Paybill Account Prefix (if Paybill)
+            <input type="text" id="cfgMpesaAccount" placeholder="e.g. SKU or Order" />
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+        <button type="button" id="saveSettingsBtn" class="btn btn-mpesa" style="flex:1;">Save &amp; Update Storefront</button>
+        <button type="button" id="resetSettingsBtn" class="btn btn-outline">Reset Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Image zoom preview">
+    <div class="modal lightbox-modal">
+      <div class="modal-header" style="margin-bottom:0.75rem;">
+        <div>
+          <h3 id="lightboxTitle"></h3>
+          <span id="lightboxMeta" style="font-size:0.84rem;color:var(--text-muted);"></span>
+        </div>
+        <button type="button" class="modal-close" id="closeLightbox" aria-label="Close image preview">✕</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // STORE CHECKOUT CONFIGURATION — Replace these defaults with your own!
+    // =========================================================================
+    const DEFAULT_STORE_CONFIG = {
+      storeName: "Compunad Art & Sculpture Gallery",
+      paypalCheckoutBase: "https://www.paypal.com/paypalme/CompunadArtGallery", // Your PayPal.me or checkout URL
+      whatsappNumber: "254700000000",     // International format without '+' (e.g. 254712345678)
+      mpesaMethod: "M-Pesa Buy Goods Till",
+      mpesaNumber: "5550199",             // Replace with your M-Pesa Till, Paybill, or Phone number
+      mpesaBusinessName: "Compunad Art & Sculpture Gallery",
+      mpesaAccountRef: "Item SKU"
+    };
+
+    const CONFIG_STORAGE_KEY = "compunad_store_config_v1";
+
+    let storeConfig = loadConfig();
+    let allProducts = [];
+    let activeCategory = "All";
+    let activeCurrency = "KES";
+    let selectedOrderItem = null;
+
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem(CONFIG_STORAGE_KEY);
+        if (saved) {
+          return { ...DEFAULT_STORE_CONFIG, ...JSON.parse(saved) };
+        }
+      } catch (_) {}
+      return { ...DEFAULT_STORE_CONFIG };
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    // =========================================================================
+    // RFC-4180 CSV PARSER (handles BOM, quoted commas, and escaped quotes)
+    // =========================================================================
+    function parseCSV(text) {
+      const clean = text.replace(/^\uFEFF/, "");
+      const rows = [];
+      let currentRow = [];
+      let currentVal = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            currentVal += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            currentVal += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            currentRow.push(currentVal);
+            currentVal = "";
+          } else if (ch === "\r" && next === "\n") {
+            currentRow.push(currentVal);
+            rows.push(currentRow);
+            currentRow = [];
+            currentVal = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            currentRow.push(currentVal);
+            rows.push(currentRow);
+            currentRow = [];
+            currentVal = "";
+          } else {
+            currentVal += ch;
+          }
+        }
+      }
+
+      if (currentVal.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentVal);
+        rows.push(currentRow);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map((h) => h.trim());
+      return rows
+        .slice(1)
+        .filter((r) => r.some((cell) => cell.trim() !== ""))
+        .map((r) => {
+          const obj = {};
+          headers.forEach((h, idx) => {
+            obj[h] = (r[idx] || "").trim();
+          });
+          return obj;
+        });
+    }
+
+    function formatKES(amount) {
+      const n = Number(amount) || 0;
+      return "KES " + n.toLocaleString("en-KE", { maximumFractionDigits: 0 });
+    }
+
+    function formatUSD(amount) {
+      const n = Number(amount) || 0;
+      return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USD";
+    }
+
+    function formatAvailability(val) {
+      const v = (val || "").toLowerCase();
+      if (v === "in_stock" || v === "in stock") return "In Stock";
+      if (v === "out_of_stock" || v === "out of stock") return "Sold Out";
+      if (v === "preorder") return "Made to Order";
+      return val || "In Stock";
+    }
+
+    function buildPayPalUrl(product) {
+      let base = (storeConfig.paypalCheckoutBase || "").trim();
+      if (!base.startsWith("http://") && !base.startsWith("https://")) {
+        base = "https://www.paypal.com/paypalme/" + base.replace(/^@/, "");
+      }
+      base = base.replace(/\/+$/, "");
+      const usdAmount = (Number(product.Price_USD) || 0).toFixed(2);
+      if (base.includes("paypal.com/paypalme/")) {
+        return `${base}/${usdAmount}USD`;
+      }
+      const sep = base.includes("?") ? "&" : "?";
+      return `${base}${sep}amount=${encodeURIComponent(usdAmount)}&currency_code=USD&item_name=${encodeURIComponent(product.Title + " (" + product.SKU + ")")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function renderCategoryButtons() {
+      const container = document.getElementById("categoryPills");
+      const counts = allProducts.reduce((acc, p) => {
+        acc[p.Category] = (acc[p.Category] || 0) + 1;
+        return acc;
+      }, {});
+      const categories = ["All", ...Object.keys(counts)];
+
+      container.innerHTML = categories
+        .map((cat) => {
+          const count = cat === "All" ? allProducts.length : counts[cat];
+          const label = cat === "All" ? "All Pieces" : cat;
+          const activeClass = cat === activeCategory ? "active" : "";
+          return `<button type="button" class="filter-btn ${activeClass}" data-category="${escapeHtml(cat)}">${escapeHtml(label)} (${count})</button>`;
+        })
+        .join("");
+
+      container.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          renderCategoryButtons();
+          renderProducts();
+        });
+      });
+    }
+
+    function getFilteredProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+
+      let list = allProducts.filter((p) => {
+        const matchesCat = activeCategory === "All" || p.Category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        return (
+          p.Title.toLowerCase().includes(q) ||
+          p.Description.toLowerCase().includes(q) ||
+          p.SKU.toLowerCase().includes(q) ||
+          p.Category.toLowerCase().includes(q)
+        );
+      });
+
+      if (sort === "price-asc") {
+        list = [...list].sort((a, b) => Number(a.Price_KES) - Number(b.Price_KES));
+      } else if (sort === "price-desc") {
+        list = [...list].sort((a, b) => Number(b.Price_KES) - Number(a.Price_KES));
+      } else if (sort === "title-asc") {
+        list = [...list].sort((a, b) => a.Title.localeCompare(b.Title));
+      }
+
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const items = getFilteredProducts();
+      const countEl = document.getElementById("resultsCount");
+
+      countEl.textContent = `Showing ${items.length} of ${allProducts.length} handcrafted pieces · Currency: ${activeCurrency}`;
+
+      const badge = document.getElementById("paymentStatusBadge");
+      const isDefault = storeConfig.whatsappNumber === DEFAULT_STORE_CONFIG.whatsappNumber;
+      badge.innerHTML = isDefault
+        ? `<span style="color:var(--accent-dark);">Tip: Click <strong>Store Payment Setup</strong> above to plug in your live PayPal, M-Pesa &amp; WhatsApp details.</span>`
+        : `<span style="color:var(--sage-dark);">✓ Live checkout configured (${escapeHtml(storeConfig.mpesaMethod)}: ${escapeHtml(storeConfig.mpesaNumber)})</span>`;
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="state-box" style="grid-column:1/-1;">
+            <h3>No matching pieces found</h3>
+            <p>Try clearing your search filter or choosing another sculpture category.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map((p) => {
+          const primaryPrice = activeCurrency === "KES" ? formatKES(p.Price_KES) : formatUSD(p.Price_USD);
+          const secondaryPrice = activeCurrency === "KES" ? formatUSD(p.Price_USD) : formatKES(p.Price_KES);
+          const paypalUrl = buildPayPalUrl(p);
+          const availLabel = formatAvailability(p.Availability);
+
+          return `
+            <article class="product-card" data-sku="${escapeHtml(p.SKU)}">
+              <div class="card-media" data-zoom-sku="${escapeHtml(p.SKU)}" title="Click to enlarge photo">
+                <img src="${escapeHtml(p.Image_Path)}" alt="${escapeHtml(p.Title)}" loading="lazy" />
+                <span class="badge-category">${escapeHtml(p.Category)}</span>
+                <span class="badge-stock">${escapeHtml(availLabel)}</span>
+              </div>
+              <div class="card-body">
+                <div class="card-sku-row">
+                  <span>SKU: ${escapeHtml(p.SKU)}</span>
+                  <span>Handmade Original</span>
+                </div>
+                <h3 class="card-title">${escapeHtml(p.Title)}</h3>
+                <p class="card-desc">${escapeHtml(p.Description)}</p>
+                <div class="card-price-row">
+                  <span class="price-primary">${escapeHtml(primaryPrice)}</span>
+                  <span class="price-secondary">${escapeHtml(secondaryPrice)}</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn btn-paypal" href="${escapeHtml(paypalUrl)}" target="_blank" rel="noopener noreferrer">
+                    Pay with PayPal (${escapeHtml(formatUSD(p.Price_USD))})
+                  </a>
+                  <button type="button" class="btn btn-mpesa" data-order-sku="${escapeHtml(p.SKU)}">
+                    Order via M-Pesa / WhatsApp
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll("[data-order-sku]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = allProducts.find((p) => p.SKU === btn.dataset.orderSku);
+          if (item) openOrderModal(item);
+        });
+      });
+
+      grid.querySelectorAll("[data-zoom-sku]").forEach((media) => {
+        media.addEventListener("click", () => {
+          const item = allProducts.find((p) => p.SKU === media.dataset.zoomSku);
+          if (item) openLightbox(item);
+        });
+      });
+    }
+
+    // =========================================================================
+    // M-PESA / WHATSAPP ORDER MODAL
+    // =========================================================================
+    function openOrderModal(product) {
+      selectedOrderItem = product;
+      document.getElementById("orderQty").value = 1;
+
+      const preview = document.getElementById("orderItemPreview");
+      preview.innerHTML = `
+        <img src="${escapeHtml(product.Image_Path)}" alt="${escapeHtml(product.Title)}" />
+        <div>
+          <strong style="display:block;font-size:0.98rem;">${escapeHtml(product.Title)}</strong>
+          <span style="font-size:0.83rem;color:var(--text-muted);">SKU: ${escapeHtml(product.SKU)} · ${escapeHtml(product.Category)}</span>
+          <div style="font-size:0.92rem;font-weight:700;color:var(--accent-dark);margin-top:0.2rem;">
+            ${escapeHtml(formatKES(product.Price_KES))} / ${escapeHtml(formatUSD(product.Price_USD))}
+          </div>
+        </div>
+      `;
+
+      updateOrderSummary();
+      document.getElementById("orderModalBackdrop").classList.add("open");
+    }
+
+    function updateOrderSummary() {
+      if (!selectedOrderItem) return;
+      const qty = Math.max(1, parseInt(document.getElementById("orderQty").value || "1", 10));
+      const totalKES = (Number(selectedOrderItem.Price_KES) || 0) * qty;
+      const totalUSD = (Number(selectedOrderItem.Price_USD) || 0) * qty;
+      const custName = document.getElementById("customerName").value.trim() || "Not provided";
+      const custLoc = document.getElementById("customerLocation").value.trim() || "To be confirmed";
+      const mpesaRef = document.getElementById("mpesaRef").value.trim() || "Pending payment";
+
+      document.getElementById("mpesaDetailsGrid").innerHTML = `
+        <div class="mpesa-kv"><span>Method</span><strong>${escapeHtml(storeConfig.mpesaMethod)}</strong></div>
+        <div class="mpesa-kv"><span>Till / Paybill / Phone</span><strong>${escapeHtml(storeConfig.mpesaNumber)}</strong></div>
+        <div class="mpesa-kv"><span>Recipient / Business</span><strong>${escapeHtml(storeConfig.mpesaBusinessName)}</strong></div>
+        <div class="mpesa-kv"><span>Amount to Pay</span><strong>${escapeHtml(formatKES(totalKES))} (Ref: ${escapeHtml(selectedOrderItem.SKU)})</strong></div>
+      `;
+
+      const summary = [
+        `Hello ${storeConfig.storeName}! I would like to place an order:`,
+        ``,
+        `• Item: ${selectedOrderItem.Title}`,
+        `• SKU: ${selectedOrderItem.SKU}`,
+        `• Quantity: ${qty}`,
+        `• Total: ${formatKES(totalKES)} (${formatUSD(totalUSD)})`,
+        ``,
+        `M-Pesa Payment Details:`,
+        `• Method: ${storeConfig.mpesaMethod}`,
+        `• Number: ${storeConfig.mpesaNumber}`,
+        `• Account Ref: ${selectedOrderItem.SKU}`,
+        `• M-Pesa Confirmation Code: ${mpesaRef}`,
+        ``,
+        `Customer Name: ${custName}`,
+        `Delivery Location: ${custLoc}`
+      ].join("\n");
+
+      document.getElementById("whatsappSummaryPreview").textContent = summary;
+
+      const waNum = (storeConfig.whatsappNumber || "").replace(/\D/g, "");
+      const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;
+      document.getElementById("sendWhatsappBtn").href = waUrl;
+    }
+
+    // =========================================================================
+    // LIGHTBOX & SETTINGS MODALS
+    // =========================================================================
+    function openLightbox(product) {
+      document.getElementById("lightboxTitle").textContent = product.Title;
+      document.getElementById("lightboxMeta").textContent = `${product.SKU} · ${product.Category} · ${formatKES(product.Price_KES)} (${formatUSD(product.Price_USD)})`;
+      const img = document.getElementById("lightboxImg");
+      img.src = product.Image_Path;
+      img.alt = product.Title;
+      document.getElementById("lightboxBackdrop").classList.add("open");
+    }
+
+    function openSettingsModal() {
+      document.getElementById("cfgPaypal").value = storeConfig.paypalCheckoutBase;
+      document.getElementById("cfgWhatsapp").value = storeConfig.whatsappNumber;
+      document.getElementById("cfgMpesaType").value = storeConfig.mpesaMethod;
+      document.getElementById("cfgMpesaNumber").value = storeConfig.mpesaNumber;
+      document.getElementById("cfgMpesaName").value = storeConfig.mpesaBusinessName;
+      document.getElementById("cfgMpesaAccount").value = storeConfig.mpesaAccountRef;
+      document.getElementById("settingsModalBackdrop").classList.add("open");
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.querySelectorAll(".currency-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCurrency = btn.dataset.currency;
+        document.querySelectorAll(".currency-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("sortSelect").addEventListener("change", renderProducts);
+
+    ["orderQty", "customerName", "customerLocation", "mpesaRef"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateOrderSummary);
+    });
+
+    document.getElementById("copyMpesaBtn").addEventListener("click", () => {
+      const txt = `${storeConfig.mpesaMethod}: ${storeConfig.mpesaNumber} (${storeConfig.mpesaBusinessName}) | Ref: ${selectedOrderItem ? selectedOrderItem.SKU : ""}`;
+      navigator.clipboard?.writeText(txt).then(() => showToast("M-Pesa payment details copied!"));
+    });
+
+    document.getElementById("copySummaryBtn").addEventListener("click", () => {
+      const txt = document.getElementById("whatsappSummaryPreview").textContent;
+      navigator.clipboard?.writeText(txt).then(() => showToast("Order summary copied!"));
+    });
+
+    document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
+    document.getElementById("closeOrderModal").addEventListener("click", closeAllModals);
+    document.getElementById("closeSettingsModal").addEventListener("click", closeAllModals);
+    document.getElementById("closeLightbox").addEventListener("click", closeAllModals);
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeAllModals();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllModals();
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      storeConfig = {
+        ...storeConfig,
+        paypalCheckoutBase: document.getElementById("cfgPaypal").value.trim() || DEFAULT_STORE_CONFIG.paypalCheckoutBase,
+        whatsappNumber: document.getElementById("cfgWhatsapp").value.trim() || DEFAULT_STORE_CONFIG.whatsappNumber,
+        mpesaMethod: document.getElementById("cfgMpesaType").value.trim() || DEFAULT_STORE_CONFIG.mpesaMethod,
+        mpesaNumber: document.getElementById("cfgMpesaNumber").value.trim() || DEFAULT_STORE_CONFIG.mpesaNumber,
+        mpesaBusinessName: document.getElementById("cfgMpesaName").value.trim() || DEFAULT_STORE_CONFIG.mpesaBusinessName,
+        mpesaAccountRef: document.getElementById("cfgMpesaAccount").value.trim() || DEFAULT_STORE_CONFIG.mpesaAccountRef
+      };
+      try {
+        localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(storeConfig));
+      } catch (_) {}
+      closeAllModals();
+      renderProducts();
+      showToast("Store checkout settings updated!");
+    });
+
+    document.getElementById("resetSettingsBtn").addEventListener("click", () => {
+      storeConfig = { ...DEFAULT_STORE_CONFIG };
+      try {
+        localStorage.removeItem(CONFIG_STORAGE_KEY);
+      } catch (_) {}
+      closeAllModals();
+      renderProducts();
+      showToast("Settings reset to defaults.");
+    });
+
+    async function initStorefront() {
+      try {
+        const res = await fetch("products.csv", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+        allProducts = parseCSV(csvText);
+        if (!allProducts.length) throw new Error("No products found in products.csv");
+        renderCategoryButtons();
+        renderProducts();
+      } catch (err) {
+        const grid = document.getElementById("productGrid");
+        document.getElementById("resultsCount").textContent = "Unable to auto-fetch products.csv";
+        grid.innerHTML = `
+          <div class="state-box" style="grid-column:1/-1;">
+            <h3>Serve this folder over HTTP or load products.csv manually</h3>
+            <p style="max-width:56ch;margin:0.5rem auto 1rem;">
+              Browsers block <code>fetch('products.csv')</code> when opened directly via <code>file://</code>.
+              Run <code>python -m http.server 8080</code> inside the gallery folder, or choose your <code>products.csv</code> file below:
+            </p>
+            <input type="file" id="manualCsvInput" accept=".csv" />
+          </div>
+        `;
+        document.getElementById("manualCsvInput").addEventListener("change", (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            allProducts = parseCSV(String(reader.result || ""));
+            renderCategoryButtons();
+            renderProducts();
+          };
+          reader.readAsText(file);
+        });
+      }
+    }
+
+    initStorefront();
+  </script>
+</body>
+</html>
