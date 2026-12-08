@@ -1289,7 +1289,7 @@
     // =========================================================================
     const DEFAULT_STORE_CONFIG = {
       storeName: "Compunad Art & Sculpture Gallery",
-      paypalCheckoutBase: "https://https://paypal.compmburu848@gmail.com", // Your PayPal.me or checkout URL
+      paypalCheckoutBase: "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=pmburu848@gmail.com",
       whatsappNumber: "254708285554",     // International format without '+' (e.g. 254712345678)
       mpesaMethod: "M-Pesa Send Money",
       mpesaNumber: "0708285554",             // Replace with your M-Pesa Till, Paybill, or Phone number
@@ -1697,7 +1697,7 @@
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
       storeConfig = {
         ...storeConfig,
-        paypalCheckoutBase: document.getElementById("cfgPaypal").value.trim() || DEFAULT_STORE_CONFIG.paypalCheckoutBase,
+      paypalCheckoutBase: "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=pmburu848@gmail.com",
         whatsappNumber: document.getElementById("cfgWhatsapp").value.trim() || DEFAULT_STORE_CONFIG.whatsappNumber,
         mpesaMethod: document.getElementById("cfgMpesaType").value.trim() || DEFAULT_STORE_CONFIG.mpesaMethod,
         mpesaNumber: document.getElementById("cfgMpesaNumber").value.trim() || DEFAULT_STORE_CONFIG.mpesaNumber,
