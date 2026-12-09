@@ -59,7 +59,7 @@ Inspect this wood sculpture photo and return ONLY valid JSON with these keys:
 Return strictly JSON, no markdown fences.
 """
     resp = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=[types.Part.from_bytes(data=img_bytes, mime_type="image/jpeg"), prompt]
     )
     raw = re.sub(r"^```json\s*|\s*```$", "", resp.text.strip(), flags=re.MULTILINE).strip()
@@ -170,4 +170,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
