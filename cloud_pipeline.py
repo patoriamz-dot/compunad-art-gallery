@@ -28,7 +28,7 @@ def get_google_creds():
     return creds
 
 def load_processed():
-    return set(json.load(open(STATE_FILE, encoding="utf-8"))) if os.path.exists(STATE_FILE) else set()
+    return set(json.load(open(STATE_FILE, encoding="utf-8-sig"))) if os.path.exists(STATE_FILE) else set()
 
 def save_processed(ids):
     json.dump(sorted(list(ids)), open(STATE_FILE, "w", encoding="utf-8"), indent=2)
@@ -170,3 +170,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
