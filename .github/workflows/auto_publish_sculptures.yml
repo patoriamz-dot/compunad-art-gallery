@@ -43,3 +43,4 @@ jobs:
           git config user.email "patoriamz@gmail.com"
           git add -A
           git diff --staged --quiet || (git commit -m "Auto-publish / scheduled catalog sync" && git push)
+
