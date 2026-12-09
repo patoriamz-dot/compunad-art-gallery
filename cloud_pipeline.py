@@ -46,6 +46,29 @@ def download_drive_file(drive_service, file_id):
         _, done = downloader.next_chunk()
     return buf.getvalue()
 
+def get_live_kes_to_usd_rate():
+    try:
+        fx_url = "https://" + "open.er-api." + "com/v6/latest/KES"
+        data = requests.get(fx_url, timeout=10).json()
+        rate = float(data.get("rates", {}).get("USD", 0))
+        if rate > 0:
+            return rate
+    except Exception:
+        pass
+    return 1.0 / 129.0
+
+def compress_under_120kb(raw_bytes, max_dim=1100, target_bytes=120000):
+    with Image.open(io.BytesIO(raw_bytes)) as img:
+        if img.mode in ("RGBA", "P"):
+            img = img.convert("RGB")
+        img.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+        for q in (84, 76, 68, 60, 52):
+            buf = io.BytesIO()
+            img.save(buf, "JPEG", quality=q, optimize=True)
+            data = buf.getvalue()
+            if len(data) <= target_bytes:
+                return data
+        return data
 def analyze_sculpture(client, img_bytes, sample_prices):
     prompt = f"""
 You are the head merchandiser for Compunad Art & Sculpture Gallery in Riara Ridge, Kenya.
@@ -100,7 +123,7 @@ def main():
 
     nums = [int(re.search(r"(\d+)$", p["SKU"]).group(1)) for p in products if re.search(r"(\d+)$", p.get("SKU", ""))]
     next_num = (max(nums) + 1) if nums else 1
-    sample_prices = ", ".join([f"{p['Title']}: KES {p['Price_KES']} / USD {p['Price_USD']}" for p in products[:5]])
+    fx_rate = get_live_kes_to_usd_rate(); sample_prices = ", ".join([f"{p['Title']}: KES {p['Price_KES']} / USD {p['Price_USD']}" for p in products[:5]])
     sheet_rows = []
 
     for item in new_items:
@@ -123,7 +146,7 @@ def main():
 
         products.append({
             "SKU": sku, "Title": meta["title"], "Category": meta["category"],
-            "Price_KES": str(meta["price_kes"]), "Price_USD": str(meta["price_usd"]),
+            "Price_KES": str(meta["price_kes"]), "Price_USD": str(max(5, round(int(meta["price_kes"]) * fx_rate * 1.45))),
             "Image_Path": rel_path, "Description": meta["description"]
         })
         sheet_rows.append([sku, meta["title"], meta["description"], BASE_URL, BASE_URL + rel_path, "in_stock", f"{float(meta['price_kes']):.2f} KES", "new", "Compunad Art & Sculpture Gallery"])
@@ -183,6 +206,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 

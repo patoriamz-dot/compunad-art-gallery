@@ -2,7 +2,7 @@
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 0 */2 * *"
   workflow_dispatch:
 
 permissions:
@@ -30,10 +30,16 @@ jobs:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
         run: python cloud_pipeline.py
 
+      - name: Keep-alive heartbeat on 1st or 2nd of month
+        run: |
+          DAY=$(date +%d)
+          if [ "$DAY" = "01" ] || [ "$DAY" = "02" ]; then
+            date -u > last_heartbeat.txt
+          fi
+
       - name: Commit and push updated catalog
         run: |
           git config user.name "Compunad Cloud Bot"
           git config user.email "patoriamz@gmail.com"
           git add -A
-          git diff --staged --quiet || (git commit -m "Auto-publish new sculptures from Google Photos" && git push)
-
+          git diff --staged --quiet || (git commit -m "Auto-publish / scheduled catalog sync" && git push)
