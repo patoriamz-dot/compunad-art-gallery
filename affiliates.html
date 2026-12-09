@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20% Affiliate Partner Portal — Compunad Art & Sculpture Gallery</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #faf8f5; color: #222; margin: 0; padding: 24px 16px; }
+    .wrap { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #e5dfd5; border-radius: 14px; padding: 28px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+    h1 { margin-top: 0; color: #3b2616; font-size: 1.7rem; }
+    .badge { display: inline-block; background: #1f6f43; color: #fff; font-weight: 700; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; margin-bottom: 10px; }
+    label { display: block; font-weight: 600; margin: 16px 0 6px; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    button { background: #3b2616; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    button.green { background: #1f6f43; }
+    .box { background: #f5f1eb; border-radius: 10px; padding: 16px; margin-top: 18px; }
+    .note { font-size: 0.9rem; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">EARN 20% COMMISSION PER SALE</span>
+    <h1>Compunad Affiliate Partner Link Generator</h1>
+    <p>Share handcrafted Kenyan wood sculptures on your WhatsApp Status, Instagram, TikTok, or LinkedIn. Whenever someone buys through your link within <strong>30 days</strong>, your referral code is automatically stamped on their order and you earn <strong>20% commission</strong> paid via M-Pesa.</p>
+    <label for="partnerCode">1. Enter Your Name or Handle (letters &amp; numbers only):</label>
+    <input id="partnerCode" type="text" placeholder="e.g. grace, brian254, nairobi_decor" oninput="updateLink()" />
+    <label for="refLink">2. Your Personal 30-Day Tracking Link:</label>
+    <input id="refLink" type="text" readonly />
+    <div class="row">
+      <button class="green" onclick="copyText('refLink', this)">Copy Tracking Link</button>
+      <a href="index.html" style="padding:11px 16px;color:#3b2616;font-weight:600;text-decoration:none;">← Back to Gallery</a>
+    </div>
+    <div class="box">
+      <strong>3. Ready-to-Post WhatsApp / Instagram / TikTok Caption:</strong>
+      <textarea id="promoCaption" rows="5" style="margin-top:8px;"></textarea>
+      <div class="row"><button onclick="copyText('promoCaption', this)">Copy Caption + Link</button></div>
+    </div>
+    <p class="note" style="margin-top:18px;">How payouts work: Every M-Pesa/WhatsApp and PayPal checkout automatically includes your referral tag. Once a referred order is paid and delivered, your 20% commission is sent straight to your M-Pesa number. Questions? WhatsApp +254 708 285 554.</p>
+  </div>
+  <script>
+    const baseStore = "https://" + "patoriamz-dot" + ".github.io/" + "compunad-art-gallery/";
+    function updateLink() {
+      const clean = (document.getElementById("partnerCode").value || "partner").trim().replace(/[^a-zA-Z0-9_-]/g, "").toLowerCase() || "partner";
+      const url = baseStore + "?ref=" + clean;
+      document.getElementById("refLink").value = url;
+      document.getElementById("promoCaption").value = "Looking for authentic hand-carved Kenyan wood sculptures, custom family monograms, or unique corporate gifts? Carved in Riara Ridge with nationwide delivery across Kenya & international shipping! Browse the full catalog here: " + url;
+    }
+    function copyText(id, btn) {
+      const el = document.getElementById(id);
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = orig, 1500);
+    }
+    updateLink();
+  </script>
+</body>
+</html>
