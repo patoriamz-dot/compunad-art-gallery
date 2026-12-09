@@ -159,7 +159,9 @@ def main():
     schema_json = json.dumps({"@context": SCHEMA_ORG.rstrip("/"), "@type": "ItemList", "name": "Compunad Art & Sculpture Gallery Catalog", "itemListElement": item_list}, separators=(",", ":"))
     with open("index.html", "r", encoding="utf-8") as f:
         html = f.read()
-    html = re.sub(r'<script id="compunad-schema-jsonld" type="application/ld\+json">.*?</script>', lambda m: lambda m: f'<script id="compunad-schema-jsonld" type="application/ld+json">{schema_json}</script>', html)
+    s_start = html.find('<script id="compunad-schema-jsonld"')
+    s_end = html.find('</script>', s_start) + 9
+    html = html[:s_start] + f'<script id="compunad-schema-jsonld" type="application/ld+json">{schema_json}</script>' + html[s_end:]
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
 
