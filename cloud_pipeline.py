@@ -162,6 +162,7 @@ def main():
     s_start = html.find('<script id="compunad-schema-jsonld"')
     s_end = html.find('</script>', s_start) + 9
     html = html[:s_start] + f'<script id="compunad-schema-jsonld" type="application/ld+json">{schema_json}</script>' + html[s_end:]
+    html = re.sub(r"Explore \d+ Sculptures", f"Explore {len(products)} Sculptures", html)
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -182,6 +183,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
