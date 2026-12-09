@@ -1,4 +1,4 @@
-﻿import os, re, io, csv, json
+﻿import os, re, io, csv, json, time
 from datetime import datetime
 from PIL import Image
 from google import genai
@@ -58,10 +58,20 @@ Inspect this wood sculpture photo and return ONLY valid JSON with these keys:
 - "price_usd": integer international retail price in USD (~1.5x KES equivalent)
 Return strictly JSON, no markdown fences.
 """
-    resp = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=[types.Part.from_bytes(data=img_bytes, mime_type="image/jpeg"), prompt]
-    )
+    resp = None
+    for attempt in range(5):
+        try:
+            resp = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=[types.Part.from_bytes(data=img_bytes, mime_type="image/jpeg"), prompt]
+            )
+            break
+        except Exception as e:
+            if attempt == 4:
+                raise
+            wait_sec = 5 * (2 ** attempt)
+            print(f"Gemini busy ({e}), retrying in {wait_sec}s...")
+            time.sleep(wait_sec)
     raw = re.sub(r"^```json\s*|\s*```$", "", resp.text.strip(), flags=re.MULTILINE).strip()
     return json.loads(raw)
 
@@ -170,5 +180,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
