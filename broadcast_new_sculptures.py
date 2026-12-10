@@ -22,11 +22,31 @@ def refresh_tiktok():
     body = urllib.parse.urlencode({
         "client_key": key, "client_secret": secret, "grant_type": "refresh_token", "refresh_token": rt
     }).encode()
-    req = urllib.request.Request("https://" + "open." + "tiktokapis." + "com/v2/oauth/token/", data=body, headers={"Content-Type": "application/x-www-form-urlencoded"})
+    req = urllib.request.Request(
+        "https://" + "open." + "tiktokapis." + "com/v2/oauth/token/",
+        data=body,
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
     with urllib.request.urlopen(req, timeout=20) as resp:
         data = json.loads(resp.read().decode())
     if data.get("access_token"):
         os.environ["TIKTOK_ACCESS_TOKEN"] = data["access_token"]
+
+def build_caption(row):
+    title = (row.get("Title") or row["SKU"]).strip()
+    desc = (row.get("Description") or "").strip()
+    kes = (row.get("Price_KES") or "").strip()
+    usd = (row.get("Price_USD") or "").strip()
+    price_parts = [p for p in (f"KES {kes}" if kes else "", f"${usd}" if usd else "") if p]
+    price_line = " | ".join(price_parts)
+    lines = [f"New Arrival from our Riara Ridge Workshop: {title} ({row['SKU']})"]
+    if desc:
+        lines.append(desc)
+    if price_line:
+        lines.append(price_line)
+    lines.append("Free delivery across Kenya | International shipping available")
+    lines.append(f"Order / WhatsApp: +254 708 285 554 | {STORE_BASE}")
+    return "\n\n".join(lines)
 
 def main():
     seen = previous_skus()
@@ -38,11 +58,9 @@ def main():
     refresh_tiktok()
     for row in new_rows:
         img = STORE_BASE + row["Image_Path"].lstrip("/")
-        caption = f"New from Riara Ridge: {row.get('Title', row['SKU'])} ({row['SKU']}) — KES {row.get('Price_KES', '')} | {STORE_BASE}"
+        caption = build_caption(row)
         print(row["SKU"], "Meta:", s.post_to_facebook_and_instagram(caption, img))
         print(row["SKU"], "TikTok:", s.post_to_tiktok(f"{row.get('Title', 'Kenyan Wood Sculpture')} ({row['SKU']})", img))
 
 if __name__ == "__main__":
     main()
-
-
