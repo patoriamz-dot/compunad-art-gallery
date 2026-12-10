@@ -1,0 +1,5 @@
+﻿=== POST-DELIVERY GOOGLE REVIEW TEMPLATE (Compound Sales Team v1.1) ===
+Target Trigger: Order Status = Delivered (send 24 hours after courier drop-off)
+
+WhatsApp / SMS Message:
+"Habari [Customer Name]! Thank you again for ordering your [Sculpture Title] from Compunad Art & Sculpture Gallery. We hope it looks amazing in your space! If you have 30 seconds, could you share a quick review on our Google page? It helps our Riara Ridge workshop grow: https://g.page/r/CU8oIyCT3C4xEBM/review"
