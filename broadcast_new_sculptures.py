@@ -39,9 +39,10 @@ def main():
     for row in new_rows:
         img = STORE_BASE + row["Image_Path"].lstrip("/")
         caption = f"New from Riara Ridge: {row.get('Title', row['SKU'])} ({row['SKU']}) — KES {row.get('Price_KES', '')} | {STORE_BASE}"
-        print(row["SKU"], "Meta:", s.post_to_meta(caption, img) if hasattr(s, "post_to_meta") else "check_fn")
+        print(row["SKU"], "Meta:", s.post_to_facebook_and_instagram(caption, img))
         print(row["SKU"], "TikTok:", s.post_to_tiktok(f"{row.get('Title', 'Kenyan Wood Sculpture')} ({row['SKU']})", img))
 
 if __name__ == "__main__":
     main()
+
 
