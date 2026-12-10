@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 import social_broadcaster_crm as s
 
-STORE_BASE = "https://github.io"
+STORE_BASE = "https://" + "patoriamz-dot." + "github." + "io/compunad-art-gallery/"
 
 def previous_skus():
     try:
@@ -22,7 +22,7 @@ def refresh_tiktok():
     body = urllib.parse.urlencode({
         "client_key": key, "client_secret": secret, "grant_type": "refresh_token", "refresh_token": rt
     }).encode()
-    req = urllib.request.Request("https://tiktokapis.com", data=body, headers={"Content-Type": "application/x-www-form-urlencoded"})
+    req = urllib.request.Request("https://" + "open." + "tiktokapis." + "com/v2/oauth/token/", data=body, headers={"Content-Type": "application/x-www-form-urlencoded"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         data = json.loads(resp.read().decode())
     if data.get("access_token"):
@@ -44,3 +44,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
