@@ -32,6 +32,9 @@ jobs:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
         run: python cloud_pipeline.py
 
+      - name: Generate Jiji Kenya listing sheet
+        run: python generate_jiji_listings.py
+
       - name: Keep-alive heartbeat on 1st or 2nd of month
         run: |
           DAY=$(date +%d)
@@ -66,4 +69,5 @@ jobs:
         run: |
           sleep 60
           python broadcast_new_sculptures.py
+
 
