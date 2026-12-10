@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -38,9 +40,28 @@ jobs:
           fi
 
       - name: Commit and push updated catalog
+        id: commit_catalog
         run: |
           git config user.name "Compunad Cloud Bot"
           git config user.email "patoriamz@gmail.com"
           git add -A
-          git diff --staged --quiet || (git commit -m "Auto-publish / scheduled catalog sync" && git push)
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Auto-publish / scheduled catalog sync"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
+      - name: Wait for GitHub Pages and broadcast new SKUs
+        if: steps.commit_catalog.outputs.changed == 'true'
+        env:
+          META_FB_PAGE_ID: ${{ secrets.META_FB_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+        run: |
+          sleep 60
+          python broadcast_new_sculptures.py
