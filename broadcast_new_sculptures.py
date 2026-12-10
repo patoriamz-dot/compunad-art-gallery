@@ -26,7 +26,7 @@ def save_repo_secret(name, value):
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
     }
-    base = f"https://github.com{repo}/actions/secrets"
+    base = ("https://" + "api." + "github." + "com/repos/") + f"{repo}/actions/secrets"
     with urllib.request.urlopen(urllib.request.Request(f"{base}/public-key", headers=headers), timeout=20) as r:
         pk = json.loads(r.read().decode())
     box = public.SealedBox(public.PublicKey(pk["key"].encode(), encoding.Base64Encoder()))
@@ -96,3 +96,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
