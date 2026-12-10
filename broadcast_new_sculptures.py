@@ -1,9 +1,11 @@
-﻿import csv
+﻿import base64
+import csv
 import json
 import os
 import subprocess
 import urllib.parse
 import urllib.request
+from nacl import encoding, public
 import social_broadcaster_crm as s
 
 STORE_BASE = "https://" + "patoriamz-dot." + "github." + "io/compunad-art-gallery/"
@@ -14,6 +16,32 @@ def previous_skus():
     except Exception:
         return set()
     return {r["SKU"].strip() for r in csv.DictReader(old.splitlines()) if r.get("SKU")}
+
+def save_repo_secret(name, value):
+    pat, repo = os.getenv("GH_SECRETS_PAT", ""), os.getenv("GITHUB_REPOSITORY", "")
+    if not (pat and repo and value):
+        return
+    headers = {
+        "Authorization": f"Bearer {pat}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    base = f"https://github.com{repo}/actions/secrets"
+    with urllib.request.urlopen(urllib.request.Request(f"{base}/public-key", headers=headers), timeout=20) as r:
+        pk = json.loads(r.read().decode())
+    box = public.SealedBox(public.PublicKey(pk["key"].encode(), encoding.Base64Encoder()))
+    payload = json.dumps({
+        "encrypted_value": base64.b64encode(box.encrypt(value.encode())).decode(),
+        "key_id": pk["key_id"],
+    }).encode()
+    req = urllib.request.Request(
+        f"{base}/{name}",
+        data=payload,
+        method="PUT",
+        headers={**headers, "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=20):
+        print(f"Updated repo secret: {name}")
 
 def refresh_tiktok():
     key, secret, rt = (os.getenv(k, "") for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"))
@@ -31,6 +59,10 @@ def refresh_tiktok():
         data = json.loads(resp.read().decode())
     if data.get("access_token"):
         os.environ["TIKTOK_ACCESS_TOKEN"] = data["access_token"]
+    new_rt = data.get("refresh_token")
+    if new_rt and new_rt != rt:
+        os.environ["TIKTOK_REFRESH_TOKEN"] = new_rt
+        save_repo_secret("TIKTOK_REFRESH_TOKEN", new_rt)
 
 def build_caption(row):
     title = (row.get("Title") or row["SKU"]).strip()
